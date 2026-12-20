@@ -29,8 +29,10 @@ try {
     await expect(panel.getByRole("alert")).toHaveCount(0);
   };
   await page.goto(origin);
-  await page.getByText("Local AI", { exact: true }).waitFor({ timeout: 8000 });
+  await page.getByText("Demo AI", { exact: true }).waitFor({ timeout: 8000 });
   await press("Ask AI");
+  await press("Use local AI");
+  await wait("Qwen3 · 1.7B · Local AI");
   await panel
     .getByRole("textbox")
     .fill("Which sleep details are missing? (sleepProbe)");

@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile, mkdir } from "node:fs/promises";
+import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import { dirname } from "node:path";
 const library =
   "https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/";
@@ -26,6 +26,9 @@ const files = {
   "tokenizer_config.json":
     "2a4c4281cf9f51ac6ccc406fdc711a087afe6530f671fa7b80953edc498275ce",
 };
+// Publish only the files verified below. Never copy the local model directory.
+const hosted = process.argv.includes("--hosted");
+const root = "public/trace-models/v1";
 await Promise.all(
   Object.entries(files).map(async ([name, expected]) => {
     const lib =
@@ -45,5 +48,15 @@ await Promise.all(
     if (expected !== hash) throw Error(name + " failed verification");
     await mkdir(dirname(path), { recursive: true });
     if (!existing) await writeFile(path, bytes);
+    if (hosted) {
+      const target = root + "/speech/" + name;
+      await mkdir(dirname(target), { recursive: true });
+      await writeFile(target, bytes);
+    }
   }),
 );
+if (hosted)
+  await copyFile(
+    "node_modules/@wllama/wllama/esm/wasm/wllama.wasm",
+    root + "/wllama.wasm",
+  );

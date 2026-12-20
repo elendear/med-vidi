@@ -170,3 +170,11 @@ Reviewed the drawer, step change, revision and Apply sequence with a 0.4× Chrom
 Rendered the [README](../README.md) locally with PowerShell Markdown and inspected it in Chromium at 980 px in light mode and 375 px in dark mode. All seven images loaded in each view. The workspace and Storybook screenshots switched with the theme. Neither viewport had page-wide horizontal overflow. Checked relative file paths, navigation anchors and Storybook links against the local files, headings and story index. GitHub’s hosted rendering remains unverified.
 
 ESLint, type checking, 22 Vitest tests, the production build and 58 Playwright tests passed. Storybook built with bundler warnings. The static check passed for 27 documentation pages and 21 stories, including the dark documentation checks. Restored the original public screenshots after the browser tests and verified their hashes.
+
+## Hosted Qwen3 and Whisper
+
+Ran a local production build with the same hosted flag and static assets as Vercel. ESLint, TypeScript, 24 Vitest tests and 59 Playwright tests passed. Storybook built with existing chunk size and module directive warnings. The static check passed for 27 documentation pages and 22 stories, including the default demo interaction and dark documentation.
+
+In Chromium, the hosted build opened in Demo AI. Whisper transcribed the synthetic English clip. Qwen3 loaded from the pinned Hugging Face ranges and answered a typed question. The initial Cache Storage implementation missed blocks after reload. Switched to the origin-private file system and repeated the test with the same verified GGUF served from disk. All 34 blocks persisted. After reload, Demo AI was selected and Qwen3 started again with further weight requests blocked.
+
+The [hosted tests](../tests/hosted-models.spec.ts) also cover a 360 px viewport, keyboard cancellation, focus return, malformed downloads and recovery with a preset response. The [unit tests](../domain/model.test.ts) exercise partial downloads, cancellation, corrupt cached blocks and unavailable storage. These checks cover model operation and data flow. They do not establish clinical accuracy.

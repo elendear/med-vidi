@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="#try-the-models">Try the models</a> ·
   <a href="#tech-stack">Tech stack</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="#design-system">Design system</a> ·
@@ -26,6 +27,21 @@ Trace is a prototype for clinicians reviewing follow-up notes in English or Russ
 
 > [!IMPORTANT]
 > **Use synthetic data only.** Never enter real health information. Trace is an independent portfolio project with no affiliation to MEDvidi. Finalizing a demo note locks it locally. Nothing is signed or sent to a health record.
+
+## Try the models
+
+The [live demo](https://med-vidi.vercel.app/) opens in **Demo AI** with preset responses. You can review all three visits without downloading a model. Choose either model independently when you want to try it.
+
+| Model | How to start | First download |
+| --- | --- | --- |
+| Qwen3 1.7B | Select **Ask AI → Use local AI**. Once Qwen3 starts, type a question or request a rewrite. | 1.11 GB of weights from Hugging Face plus a 10 MB runtime |
+| Whisper Tiny | Open **Recording** in the transcript panel, choose the spoken language and select **Transcribe**. The sample works without a microphone. | About 66 MB from this site |
+
+Try asking “How often does Alex wake up?” and compare the answer with the recording at **04:32**. Both models run on your device. Your questions, audio and transcript stay in the browser. The model host receives file requests only.
+
+Use **Stop** to cancel Qwen3 or **Cancel** to stop transcription. Select **Use demo** to return to preset responses. Reloading starts in Demo AI again. A desktop browser with enough free memory and a reliable connection works best.
+
+Trace checks each Qwen3 block and saves it in the site’s private file system when the browser permits. If you stop the download, the next attempt reuses verified blocks. Whisper uses the browser’s HTTP cache. Private browsing, storage limits and eviction can cause another download. Clearing site data removes both cached weights and saved demo edits.
 
 ## One sentence, two different meanings
 
@@ -95,7 +111,7 @@ The [interactive case study](http://127.0.0.1:3000/case-study) runs alongside th
 
 ### Optional local models
 
-The [live demo](https://med-vidi.vercel.app/) uses **Demo AI** with preset questions and revisions. To use your own prompts or transcribe a fictional conversation, run the app locally, choose an installer below and refresh the app.
+For local development, install either model from the project root and refresh the app. **Demo AI** remains the default. Choose **Use local AI** in the assistant to start Qwen3.
 
 | Command | What it installs | What you can try |
 | --- | --- | --- |
@@ -103,6 +119,26 @@ The [live demo](https://med-vidi.vercel.app/) uses **Demo AI** with preset quest
 | `pnpm speech` | [Whisper Tiny](https://huggingface.co/Xenova/whisper-tiny) and Transformers.js | Transcribe a recording, replay a segment and correct the wording. |
 
 Both installers verify file checksums and store assets in `.models/`. Keep the files local and serve the app on `127.0.0.1`. Trace has no remote inference fallback. Models can omit details or invent claims. Always check the source.
+
+<details>
+<summary>Build and test the hosted configuration</summary>
+
+[Vercel](vercel.json) stages verified speech files and the wllama runtime as static assets. The browser requests Qwen3 in 32 MiB ranges from the pinned revision in the [model manifest](features/review/qwen.json). Run `node scripts/model.mjs --manifest` to regenerate the block hashes from a verified model.
+
+To reproduce the hosted build in a POSIX shell, run the following commands. The last command downloads the full model and runs real inference in Chromium.
+
+```sh
+node scripts/speech.mjs --hosted
+export NEXT_PUBLIC_TRACE_HOSTED=1
+pnpm build
+pnpm exec playwright test tests/hosted-models.spec.ts
+export TRACE_LIVE_MODELS=1
+pnpm exec playwright test tests/hosted-models.spec.ts --trace off
+```
+
+If you already ran `pnpm model`, set `TRACE_LIVE_MODELS=fixture` instead. The test serves the same weights from disk, then blocks all further model requests to check the cache after a reload.
+
+</details>
 
 <details>
 <summary>Record, transcribe and review a fictional visit</summary>

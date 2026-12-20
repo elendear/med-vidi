@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { pipeline } from "node:stream/promises";
 import { createWriteStream, createReadStream } from "node:fs";
-import { mkdir, rename, stat } from "node:fs/promises";
+import { mkdir, rename, stat, writeFile } from "node:fs/promises";
 const path = ".models/qwen17.gguf";
 const url =
   "https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/d7f544eead698dbd1f15126ef60b45a1e1933222/Qwen3-1.7B-Q4_K_M.gguf";
@@ -23,3 +23,15 @@ if (
   throw Error("Invalid model checksum");
 if (!existing) await rename(path + ".part", path);
 console.log("Qwen3 model verified.");
+// Regenerate the browser range manifest only from the verified full file.
+if (process.argv.includes("--manifest")) {
+  const block = 32 * 1024 * 1024;
+  const parts = [];
+  for await (const bytes of createReadStream(path, { highWaterMark: block }))
+    parts.push(createHash("sha256").update(bytes).digest("base64"));
+  const size = (await stat(path)).size;
+  await writeFile(
+    "features/review/qwen.json",
+    JSON.stringify({ url, size, block, parts }, null, 2) + "\n",
+  );
+}

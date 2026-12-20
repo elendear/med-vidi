@@ -1,4 +1,5 @@
 import { Playback } from "./playback";
+import { hosted } from "./local";
 import { createPortal } from "react-dom";
 import { SelectField } from "../../ui/SelectField";
 import {
@@ -169,6 +170,7 @@ function Studio({
   const mic = typeof capture === "string" ? capture : "live";
   const [seconds, tick] = useState(0);
   const [task, busy] = useState<"idle" | "loading" | "decode">("idle");
+  const [percent, setPercent] = useState(0);
   const transcriptHeading = useRef<HTMLHeadingElement>(null);
   const transcribeAction = useRef<HTMLButtonElement>(null);
   const cancelAction = useRef<HTMLButtonElement>(null);
@@ -369,13 +371,17 @@ function Studio({
       report("silent");
       return;
     }
+    setPercent(0);
     busy("loading");
     function fail() {
       cancel();
       report("ai");
     }
     try {
-      const job = new Worker("/trace-speech.js", { type: "module" });
+      const job = new Worker(
+        hosted ? "/trace-speech.js?hosted" : "/trace-speech.js",
+        { type: "module" },
+      );
       worker.current = job;
       job.onerror = (e) => {
         e.preventDefault();
@@ -383,6 +389,10 @@ function Studio({
       };
       job.onmessage = ({ data }) => {
         if (!alive.current || worker.current !== job) return;
+        if (Number.isInteger(data.progress)) {
+          setPercent(data.progress);
+          return;
+        }
         if (data.ready) {
           busy("decode");
           return;
@@ -545,10 +555,15 @@ function Studio({
       "No speech detected. Check the recording and microphone.",
       "Речь не обнаружена. Проверьте звук и микрофон.",
     ),
-    ai: t(
-      "Local transcription unavailable. Check the Whisper installation (pnpm speech) and retry.",
-      "Расшифровка недоступна. Проверьте установку Whisper (pnpm speech) и повторите попытку.",
-    ),
+    ai: hosted
+      ? t(
+          "Whisper couldn’t start or finish. Check your connection and free memory, then retry.",
+          "Ошибка Whisper. Проверьте подключение и свободную память, затем повторите попытку.",
+        )
+      : t(
+          "Local transcription unavailable. Check the Whisper installation (pnpm speech) and retry.",
+          "Расшифровка недоступна. Проверьте установку Whisper (pnpm speech) и повторите попытку.",
+        ),
   };
   return (
     <Sheet title={t("Visit recording", "Аудиозапись приёма")} close={dismiss}>
@@ -857,7 +872,12 @@ function Studio({
                             <span className={s.processing} role="status">
                               <LoaderCircle aria-hidden size={16} />
                               {task === "loading"
-                                ? t("Loading Whisper…", "Загружаем Whisper…")
+                                ? percent === 100
+                                  ? t("Starting Whisper…", "Запускаем Whisper…")
+                                  : t("Loading Whisper", "Загружаем Whisper") +
+                                    " · " +
+                                    percent +
+                                    "%"
                                 : t(
                                     "Transcribing locally…",
                                     "Распознаём речь…",
@@ -871,10 +891,15 @@ function Studio({
                         )}
                       </div>
                       <p className={s.hint}>
-                        {t(
-                          "Runs in this browser. Check the wording before using it.",
-                          "Работает в браузере. Проверьте текст перед использованием.",
-                        )}
+                        {hosted
+                          ? t(
+                              "Transcribe downloads 66 MB on first use. Your audio stays in this browser. Check the transcript before drafting.",
+                              "При первой расшифровке загрузится 66 МБ. Аудио останется в браузере. Проверьте текст перед созданием черновика.",
+                            )
+                          : t(
+                              "Runs in this browser. Check the wording before using it.",
+                              "Работает в браузере. Проверьте текст перед использованием.",
+                            )}
                       </p>
                     </>
                   )

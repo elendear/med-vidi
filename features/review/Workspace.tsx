@@ -14,6 +14,7 @@ import {
 } from "../../ui/language";
 import { useEffect, useState, useRef } from "react";
 import { Assistant, AITools } from "./Assistant";
+import { hosted } from "./local";
 import type { Task } from "./collaboration";
 import {
   History,
@@ -85,11 +86,12 @@ function Desk({
   const player = useCuePlayer();
   const [candidate, propose] = useState<Clip>();
   const [task, assist] = useState<Task>();
-  const [available, enable] = useState(false),
+  const [available, enable] = useState(hosted && !sandbox),
     [local, setLocal] = useState(false);
   useEffect(() => {
     if (
       sandbox ||
+      hosted ||
       !["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)
     )
       return;
@@ -99,7 +101,6 @@ function Desk({
       .then((data) => {
         if (data.available && !control.signal.aborted) {
           enable(true);
-          setLocal(true);
         }
       })
       .catch(() => {});
@@ -302,6 +303,7 @@ function Desk({
       void retry(visits.find((x) => x.id === next)!);
   }
   function reset() {
+    setLocal(false);
     sessions?.[1]({});
     controller.current?.abort();
     try {

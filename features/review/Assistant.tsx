@@ -1,3 +1,4 @@
+import { hosted, prepareLocal } from "./local";
 import { Cue } from "./playback";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
@@ -160,7 +161,12 @@ export function Assistant({
   const submit = useRef<HTMLButtonElement>(null);
   const question = useRef<HTMLButtonElement>(null);
   const returnToAction = useRef(false);
-  const busy = !!status;
+  const [loading, setLoading] = useState<number | null>(null);
+  const [modelError, setModelError] = useState(false);
+  const [cached, setCached] = useState(true);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const returnToToggle = useRef(false);
+  const busy = !!status || loading !== null;
   const rows = r.claims.filter(
     (x) => x.decision !== "excluded" && x.currentText,
   );
@@ -191,12 +197,15 @@ export function Assistant({
     const hasResult = answer || draft || findings.length || error;
     const target = busy
       ? cancel.current
-      : hasResult
-        ? result.current
-        : returnToAction.current
-          ? (question.current ?? submit.current)
-          : null;
+      : returnToToggle.current
+        ? toggle.current
+        : hasResult
+          ? result.current
+          : returnToAction.current
+            ? (question.current ?? submit.current)
+            : null;
     returnToAction.current = false;
+    returnToToggle.current = false;
     if (!target) return;
     target.focus({ preventScroll: true });
     const viewport = target.closest<HTMLElement>("[data-assistant]")!;
@@ -216,7 +225,39 @@ export function Assistant({
     setFindings([]);
     stage(-1);
     fail(false);
+    setModelError(false);
+    setLoading(null);
     setStatus("");
+  }
+  async function switchEngine() {
+    if (busy) return;
+    reset();
+    edit(undefined);
+    remember([]);
+    if (local) {
+      setLocal(false);
+      return;
+    }
+    const control = new AbortController();
+    request.current = control;
+    setLoading(0);
+    try {
+      const complete = await prepareLocal(control.signal, (percent) => {
+        if (request.current === control) setLoading(percent);
+      });
+      if (request.current === control) {
+        setCached(complete);
+        setLocal(true);
+      }
+    } catch {
+      if (request.current === control) setModelError(true);
+    } finally {
+      if (request.current === control) {
+        returnToToggle.current = true;
+        request.current = null;
+        setLoading(null);
+      }
+    }
   }
   async function run(prompt = value, variation = 0) {
     attempt.current = variation;
@@ -343,15 +384,7 @@ export function Assistant({
               ? t("Transcript excerpts", "Фрагменты расшифровки")
               : t("Demo AI · Preset responses", "Демо ИИ · Готовые ответы")}
           {available && (
-            <button
-              disabled={busy}
-              onClick={() => {
-                reset();
-                edit(undefined);
-                remember([]);
-                setLocal(!local);
-              }}
-            >
+            <button disabled={busy} ref={toggle} onClick={switchEngine}>
               {local
                 ? v.recording && mode === "generate"
                   ? t("Use excerpts", "Взять цитаты")
@@ -364,8 +397,8 @@ export function Assistant({
           {!v.recording && t("Synthetic visit. ", "Синтетический визит. ")}
           {local
             ? t(
-                "Runs in this browser. First use loads 1.1 GB from this computer. Verify every answer.",
-                "Работает в браузере. При первом запуске с компьютера загрузится 1,1 ГБ. Проверяйте ответы.",
+                "Qwen3 runs in this browser. Check each answer against the source.",
+                "Qwen3 работает в браузере. Сверяйте ответы с источником.",
               )
             : v.recording
               ? t(
@@ -377,6 +410,30 @@ export function Assistant({
                   "Имитация ИИ. Используйте готовые примеры для знакомства со сценарием.",
                 )}
         </p>
+        {hosted && available && !local && loading === null && (
+          <p className={s.hint}>
+            {t(
+              "Local AI downloads Qwen3 (1.11 GB) from Hugging Face on first use. Your text stays in this browser.",
+              "Для локального ИИ с Hugging Face загрузится Qwen3 (1,11 ГБ). Текст останется в браузере.",
+            )}
+          </p>
+        )}
+        {local && !cached && (
+          <p role="status" className={s.hint}>
+            {t(
+              "Qwen3 is ready, but the browser couldn’t save all the files. Reloading may require another download.",
+              "Qwen3 готова, но браузер сохранил не все файлы. После обновления страницы может потребоваться повторная загрузка.",
+            )}
+          </p>
+        )}
+        {modelError && (
+          <p role="alert" className={s.error}>
+            {t(
+              "Qwen3 couldn’t start. Check your connection and free memory, then try again or continue in the current mode.",
+              "Не удалось запустить Qwen3. Проверьте подключение и свободную память. Попробуйте ещё раз или продолжайте в текущем режиме.",
+            )}
+          </p>
+        )}
         {row && (
           <>
             <div>
@@ -522,13 +579,21 @@ export function Assistant({
             <span role="status" aria-atomic="true">
               <LoaderCircle aria-hidden />
               {step >= 0 && <span className={s.sr}>{steps[step]} · </span>}
-              {status}
+              {loading === null
+                ? status
+                : !hosted || loading === 100
+                  ? t("Starting Qwen3…", "Запускаем Qwen3…")
+                  : t("Loading Qwen3", "Загружаем Qwen3") +
+                    " · " +
+                    loading +
+                    "%"}
             </span>
             <button
               ref={cancel}
               className={s.btn}
               onClick={() => {
-                returnToAction.current = true;
+                if (loading !== null) returnToToggle.current = true;
+                else returnToAction.current = true;
                 reset();
               }}
             >

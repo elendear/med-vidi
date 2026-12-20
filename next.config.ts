@@ -8,6 +8,12 @@ const config = {
   async headers() {
     return [
       {
+        source: "/trace-models/v1/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
+      {
         source: "/:path*",
         headers: [
           { key: "Cross-Origin-Opener-Policy", value: "same-origin" },

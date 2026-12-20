@@ -93,6 +93,7 @@ try {
       const expected = {
         generate: "Use draft",
         "evidence-question": "AI response",
+        "demo-default": "AI response",
         revision: "Apply changes",
         clarification: "Which work schedule should I document?",
         "second-review": "Only Fridays",

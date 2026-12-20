@@ -18,7 +18,7 @@ Start with Foundations / Overview. Open Interaction states and switch between Wo
 
 ## Five assisted workflows
 
-Begin with Alex’s original sample. The live browser model accepts typed instructions. For an offline presentation without weights, use the preset prompts in Demo AI.
+Begin with Alex’s original sample in the [live demo](https://med-vidi.vercel.app/). Demo AI starts with preset prompts. For free-form questions, open **Ask AI** and choose **Use local AI**. Allow time for the first 1.11 GB download. For transcription, open **Recording** and choose **Transcribe**. Whisper downloads separately (about 66 MB).
 
 1. Choose Generate draft. Stop once, restart and inspect the proposed sentences with their timestamps. Discard to keep the seeded errors for the rest of the walkthrough. Use draft is available only before any authored changes or decisions.
 2. Select the sleep claim at 04:32. In Ask AI choose What’s missing? Compare the response to the quote. In Local AI ask a follow-up about frequency. Closing the sheet clears the conversation.

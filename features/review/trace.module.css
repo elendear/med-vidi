@@ -1040,6 +1040,9 @@
   padding: 0;
   margin: 0 0 4px;
 }
+.engine {
+  flex-wrap: wrap;
+}
 .engine button {
   margin-left: auto;
   text-decoration: underline;

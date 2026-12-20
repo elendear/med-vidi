@@ -24,6 +24,19 @@ export const Generate: Story = {
 export const EvidenceQuestion: Story = {
   play: walkthrough("Ask AI", "Check against transcript"),
 };
+export const DemoDefault: Story = {
+  play: async ({ canvasElement }) => {
+    const page = within(canvasElement);
+    await userEvent.click(await page.findByRole("button", { name: "Ask AI" }));
+    const panel = within(await page.findByRole("dialog"));
+    await expect(panel.getByText(/Demo AI · Preset responses/)).toBeVisible();
+    await userEvent.click(
+      panel.getByRole("button", { name: "What’s missing?" }),
+    );
+    await expect(await panel.findByText("AI response")).toBeVisible();
+    await expect(page.getByText("0 of 5 reviewed")).toBeInTheDocument();
+  },
+};
 export const Revision: Story = {
   play: walkthrough("Rewrite", "Suggest revision"),
 };

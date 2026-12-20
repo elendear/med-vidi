@@ -62,3 +62,11 @@ Keep 04:32 visible through the transcript correction and the draft. The evidence
 ## Assistant motion and focus
 
 A completed generation stage records model progress only. The review counter changes on a committed decision. A request exposes Stop until completion. The new response arrives as one group, while errors appear immediately. Previous questions follow the current answer to preserve the location of prompt controls. See the [interaction review](interaction-motion.md) for timings, keyboard behaviour and captures.
+
+## Hosted browser models
+
+Start each workspace in Demo AI. Loading a model requires a separate action. Show the size and origin before the download. Selecting Qwen3 starts a cancellable download and switches the assistant only after the engine loads. The same request identity guards progress, success and failure. Loading a model never commits an edit or a review decision.
+
+Vercel builds verify Whisper assets before serving them as versioned static files. Increment the asset path version when changing any file. The browser requests fixed byte ranges of the pinned Qwen3 file from Hugging Face without credentials or a referrer. Check each range against the manifest before caching it and check it again on reuse. Storage restrictions may prevent reuse. Only public model files go in the separate browser asset cache. Review storage, transcripts, microphone audio and prompts stay out of it.
+
+The local development path keeps both installers and loopback checks. Storybook uses preset responses. Neither mode sends a prompt to a remote model.

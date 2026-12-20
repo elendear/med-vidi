@@ -1,0 +1,3 @@
+{
+  "buildCommand": "node scripts/speech.mjs --hosted && NEXT_PUBLIC_TRACE_HOSTED=1 pnpm build"
+}

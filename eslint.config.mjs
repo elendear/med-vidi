@@ -8,6 +8,7 @@ const config = [
       ".next/**",
       ".tmp/**",
       ".models/**",
+      "public/trace-models/**",
       "storybook-static/**",
       "test-results/**",
       "next-env.d.ts",
