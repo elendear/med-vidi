@@ -1,0 +1,36 @@
+.toggle {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  color: var(--trace-action);
+  border: 0;
+  background: transparent;
+  border-radius: var(--trace-radius-cta);
+}
+.toggle:hover {
+  background: var(--trace-hover);
+  border-color: var(--trace-action-edge);
+}
+@media (max-width: 700px) {
+  .toggle {
+    height: 34px;
+    width: 34px;
+  }
+}
+.sun,
+:global(html[data-theme="dark"]) .moon {
+  display: none;
+}
+.moon,
+:global(html[data-theme="dark"]) .sun {
+  display: grid;
+}
+.toggle span span {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

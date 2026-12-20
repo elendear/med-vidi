@@ -1,0 +1,514 @@
+.studio {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  margin-top: 36px;
+  border: 1px solid var(--trace-divider);
+  border-radius: var(--trace-radius-dialog);
+  overflow: clip;
+}
+.tape,
+.paper {
+  padding: clamp(24px, 3vw, 40px);
+  display: flex;
+  flex-direction: column;
+}
+.tape {
+  background: var(--trace-evidence);
+}
+.tapeLabel,
+.player,
+.scale,
+.actions,
+.actions button,
+.steps li,
+.auditList summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.tapeLabel,
+.scale,
+.auditList summary {
+  justify-content: space-between;
+}
+.tapeLabel {
+  flex-wrap: wrap;
+  font: var(--trace-ui);
+}
+.tapeLabel span,
+.scale,
+.output small {
+  font: var(--trace-meta);
+  color: var(--trace-secondary);
+}
+.player {
+  width: 100%;
+  margin-top: 32px;
+  gap: 18px;
+  border-radius: var(--trace-radius-field);
+}
+.transport {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--trace-action);
+  color: var(--trace-on-action);
+}
+.player:hover .transport {
+  background: var(--trace-focus);
+}
+.signal {
+  display: block;
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.signal svg {
+  width: 100%;
+  height: 64px;
+  stroke: var(--trace-evidence-edge);
+  stroke-width: 2;
+  stroke-linecap: round;
+  display: block;
+}
+.progress {
+  position: absolute;
+  inset: 0;
+  animation: sweep linear both;
+}
+.progress svg {
+  stroke: var(--trace-text);
+  stroke-width: 3;
+}
+@keyframes sweep {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.scale {
+  margin: 8px 0 24px;
+}
+.utterance,
+.output p {
+  font: 580 clamp(20px, 1.8vw, 26px)/1.4 var(--trace-display);
+  letter-spacing: -0.02em;
+  text-wrap: pretty;
+}
+.utterance {
+  margin-block: auto;
+  padding-block: 16px;
+}
+.steps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1.32fr 0.92fr 1.18fr;
+  gap: 6px;
+  margin: 0;
+}
+.steps li {
+  position: relative;
+  gap: 4px;
+  padding-block: 0 12px;
+  color: var(--trace-secondary);
+  font: var(--trace-meta);
+  border-bottom: 2px solid var(--trace-divider);
+}
+.steps li[aria-current] {
+  font-weight: 680;
+  color: var(--trace-text);
+  border-color: currentColor;
+}
+.steps li[data-done="true"] {
+  border-color: var(--trace-visit-edge);
+}
+.output {
+  padding-block: 26px;
+  flex: 1;
+  min-height: 230px;
+}
+.output strong {
+  font: var(--trace-button);
+  color: var(--trace-secondary);
+}
+.output p {
+  margin-block: 10px 16px;
+}
+.output mark,
+.output del {
+  padding: 0 3px;
+  border-radius: 0;
+  color: var(--trace-text);
+  background: var(--trace-visit-selected);
+}
+.output del {
+  display: inline-block;
+  background: transparent;
+  color: var(--trace-secondary);
+}
+.output mark[data-error="true"] {
+  color: var(--trace-attention);
+  background: var(--trace-attention-bg);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.output small {
+  display: block;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.actions button {
+  font: var(--trace-button);
+  padding: 10px 14px;
+  min-height: 42px;
+  border-radius: var(--trace-radius-cta);
+  text-align: left;
+}
+.actions button:first-child {
+  background: var(--trace-action);
+  color: var(--trace-on-action);
+}
+.actions button:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.outcome {
+  display: grid;
+  grid-template-columns: 0.95fr 1.6fr;
+  gap: clamp(40px, 7vw, 100px);
+  margin-top: 32px;
+}
+.outcome h3,
+.findings h3 {
+  margin: 0;
+  font: var(--trace-title);
+  letter-spacing: -0.02em;
+}
+.findings {
+  margin-top: 36px;
+}
+.columnNames,
+.findings article {
+  display: grid;
+  grid-template-columns: 0.9fr 1.17fr 1.3fr;
+  gap: clamp(24px, 4vw, 56px);
+}
+.columnNames {
+  font: var(--trace-button);
+  color: var(--trace-secondary);
+  padding-bottom: 12px;
+}
+.findings article {
+  padding: 24px 0;
+  border-top: 1px solid var(--trace-divider);
+}
+.findings article p:first-of-type {
+  color: var(--trace-secondary);
+}
+.auditList {
+  border-block: 1px solid var(--trace-divider);
+}
+.auditList summary {
+  list-style: none;
+  cursor: pointer;
+  font: var(--trace-button);
+  min-height: 56px;
+  padding-block: 12px;
+}
+.auditList summary::-webkit-details-marker {
+  display: none;
+}
+.auditList summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.auditList[open] svg {
+  transform: rotate(180deg);
+}
+.auditList ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  counter-reset: number;
+}
+.auditList li {
+  border-top: 1px solid var(--trace-divider);
+  padding: 16px 0;
+  display: grid;
+  grid-template-columns: 32px minmax(160px, 0.8fr) 2fr;
+  gap: 20px;
+  align-items: baseline;
+}
+.auditList li::before {
+  counter-increment: number;
+  content: counter(number, decimal-leading-zero);
+  color: var(--trace-secondary);
+  font: var(--trace-meta);
+}
+.auditList li strong {
+  font: var(--trace-section);
+}
+@media (max-width: 980px) {
+  .steps li {
+    font-size: 12px;
+  }
+  .steps li svg {
+    display: none;
+  }
+  .output {
+    min-height: 268px;
+  }
+}
+@media (max-width: 860px) {
+  .studio,
+  .outcome {
+    grid-template-columns: 1fr;
+  }
+  .outcome {
+    gap: 12px;
+  }
+  .output {
+    min-height: 224px;
+  }
+  .tape,
+  .paper {
+    padding: 24px;
+  }
+  .player {
+    margin-top: 18px;
+  }
+  .scale {
+    margin-bottom: 20px;
+  }
+  .utterance {
+    padding: 0;
+  }
+  .findings article {
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 32px;
+  }
+  .findings h3 {
+    grid-column: 1/-1;
+  }
+  .columnNames {
+    display: none;
+  }
+  .auditList li {
+    grid-template-columns: 26px 1fr;
+    gap: 6px 12px;
+  }
+  .auditList li p {
+    grid-column: 2;
+  }
+}
+@media (max-width: 600px) {
+  .studio,
+  .findings {
+    margin-top: 24px;
+  }
+  .findings article {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-block: 20px;
+  }
+  .tape,
+  .paper {
+    padding: 18px;
+  }
+  .actions button {
+    padding: 10px;
+    font-size: 13px;
+  }
+  .signal svg {
+    height: 52px;
+    stroke-width: 1.2;
+  }
+  .transport {
+    height: 40px;
+    width: 40px;
+  }
+  .player {
+    gap: 12px;
+  }
+  .steps li {
+    font-size: 11px;
+    line-height: 1.25;
+  }
+  .steps {
+    grid-template-columns: auto auto auto;
+  }
+  .output {
+    padding-block: 20px;
+  }
+}
+
+.annotation {
+  border-top: 1px solid var(--trace-evidence-edge);
+  margin-top: 16px;
+  font: var(--trace-ui);
+}
+.annotation summary {
+  cursor: pointer;
+  padding: 14px 0 0;
+}
+.annotation summary span {
+  float: right;
+  font: var(--trace-meta);
+  padding-left: 6px;
+}
+.annotation p {
+  margin-top: 12px;
+  line-height: 1.55;
+}
+.annotation summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.source {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  min-height: 28px;
+  vertical-align: middle;
+  font: var(--trace-button);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--trace-text);
+}
+.comparison {
+  grid-column: 2/-1;
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  background: var(--trace-surface-muted);
+  padding: 20px 24px;
+  gap: 24px;
+  margin-top: -12px;
+}
+.comparison strong {
+  font: var(--trace-meta);
+  color: var(--trace-secondary);
+}
+.findings .comparison div p:first-of-type {
+  font: var(--trace-ui);
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--trace-text);
+  margin-top: 6px;
+}
+.comparison mark {
+  background: var(--trace-visit-selected);
+  color: var(--trace-text);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 2px 3px;
+}
+@media (max-width: 860px) {
+  .comparison {
+    grid-column: 1/-1;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 600px) {
+  .comparison {
+    grid-template-columns: 1fr;
+    padding: 16px;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .output {
+    min-height: 252px;
+  }
+}
+@media (max-width: 360px) {
+  .actions {
+    gap: 4px;
+  }
+  .actions button {
+    padding-inline: 6px;
+  }
+  .actions button:first-child svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Persistent rules retarget in place even during a quick reversal. */
+  .steps li::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -2px;
+    height: 2px;
+    background: var(--trace-text);
+    clip-path: inset(0 100% 0 0);
+  }
+  .steps li[data-done="true"]::after {
+    clip-path: inset(0 0 0 100%);
+  }
+  .steps li[aria-current] {
+    border-color: var(--trace-divider);
+  }
+  .steps li[aria-current]::after {
+    clip-path: inset(0);
+  }
+  .paper[data-transition] .steps li::after {
+    transition: clip-path 100ms var(--case-out);
+  }
+  .paper[data-transition] .steps li[aria-current]::after {
+    transition-duration: 200ms;
+  }
+  .paper[data-transition="correct"] del {
+    position: relative;
+    text-decoration: none;
+  }
+  .paper[data-transition="correct"] del::after {
+    content: "";
+    position: absolute;
+    inset: 52% 0 auto;
+    height: 0.075em;
+    background: currentColor;
+    clip-path: inset(0);
+    transition: clip-path 160ms var(--case-out);
+    @starting-style {
+      clip-path: inset(0 100% 0 0);
+    }
+  }
+  .paper:is([data-transition="forward"], [data-transition="back"])
+    .output
+    > div {
+    transition: transform 160ms var(--case-out);
+  }
+  @starting-style {
+    .paper[data-transition="forward"] .output > div {
+      transform: translateX(1.5%);
+    }
+    .paper[data-transition="back"] .output > div {
+      transform: translateX(-1.5%);
+    }
+  }
+}
+@supports (animation-timeline: view()) and (animation-range: 1vh 2vh) {
+  @media screen and (prefers-reduced-motion: no-preference) {
+    .signal {
+      view-timeline-name: --sound;
+    }
+    .player[aria-pressed="false"] .signal > svg {
+      animation: amplitude auto var(--case-out) both;
+      animation-timeline: --sound;
+      animation-range: 4vh 25vh;
+    }
+    @keyframes amplitude {
+      from {
+        transform: scaleY(0.22);
+      }
+    }
+  }
+}

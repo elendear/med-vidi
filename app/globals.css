@@ -1,0 +1,66 @@
+@import "../Trace-Agent-Kit/trace.css";
+@import "./theme.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/manrope/index.css";
+:root {
+  --trace-display: "Manrope Variable", system-ui, sans-serif;
+  --trace-body: "Inter Variable", system-ui, sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+body {
+  font: var(--trace-reading);
+  color: var(--trace-text);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+button,
+a,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button,
+a {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button {
+  border: none;
+  background: none;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+}
+a {
+  text-underline-offset: 3px;
+}
+svg {
+  flex: none;
+  vertical-align: middle;
+}
+:focus-visible {
+  outline: 2px solid var(--trace-focus);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

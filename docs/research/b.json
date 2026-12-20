@@ -1,0 +1,120 @@
+{
+  "id": "case-b",
+  "name": "Casey Lin",
+  "age": 33,
+  "visitType": "ADHD follow-up",
+  "date": "2026-04-16",
+  "initial": "in_review",
+  "sources": [
+    {
+      "id": "case-b-s1",
+      "kind": "transcript",
+      "date": "2026-04-16",
+      "time": "01:56",
+      "speaker": "Provider",
+      "text": "How are things going at work?"
+    },
+    {
+      "id": "case-b-s2",
+      "kind": "transcript",
+      "date": "2026-04-16",
+      "time": "02:10",
+      "speaker": "Patient",
+      "text": "I finish my reports before lunch now."
+    },
+    {
+      "id": "case-b-s3",
+      "kind": "transcript",
+      "date": "2026-04-16",
+      "time": "04:18",
+      "speaker": "Provider",
+      "text": "How is your energy in the afternoon?"
+    },
+    {
+      "id": "case-b-s4",
+      "kind": "transcript",
+      "date": "2026-04-16",
+      "time": "04:32",
+      "speaker": "Patient",
+      "text": "I’m less tired after lunch, but I still need two breaks most afternoons."
+    },
+    {
+      "id": "case-b-s5",
+      "kind": "transcript",
+      "date": "2026-04-16",
+      "time": "06:04",
+      "speaker": "Provider",
+      "text": "When do you go to the office?"
+    },
+    {
+      "id": "case-b-s6",
+      "kind": "transcript",
+      "date": "2026-04-16",
+      "time": "06:15",
+      "speaker": "Patient",
+      "text": "I go to the office on Tuesdays."
+    },
+    {
+      "id": "case-b-s7",
+      "kind": "transcript",
+      "date": "2026-04-16",
+      "time": "10:55",
+      "speaker": "Patient",
+      "text": "When should we check in?"
+    },
+    {
+      "id": "case-b-s8",
+      "kind": "transcript",
+      "date": "2026-04-16",
+      "time": "11:08",
+      "speaker": "Provider",
+      "text": "Let’s talk again in three weeks."
+    }
+  ],
+  "draft": {
+    "claims": [
+      {
+        "text": "Patient completes reports before lunch.",
+        "section": "patient_report",
+        "sourceIds": [
+          "case-b-s2"
+        ],
+        "flags": []
+      },
+      {
+        "text": "Patient no longer needs afternoon breaks.",
+        "section": "patient_report",
+        "sourceIds": [
+          "case-b-s4"
+        ],
+        "flags": [
+          "check_wording"
+        ]
+      },
+      {
+        "text": "Patient goes to the office every weekday.",
+        "section": "patient_report",
+        "sourceIds": [
+          "case-b-s6"
+        ],
+        "flags": []
+      },
+      {
+        "text": "Patient has joined a weekly support group.",
+        "section": "patient_report",
+        "sourceIds": [],
+        "flags": [
+          "missing_source"
+        ]
+      },
+      {
+        "text": "Follow-up in three weeks.",
+        "section": "follow_up",
+        "sourceIds": [
+          "case-b-s8"
+        ],
+        "flags": []
+      }
+    ]
+  }
+}

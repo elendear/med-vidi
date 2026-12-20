@@ -1,0 +1,111 @@
+/* The kit supplies the original type scale, spacing and brand yellow.
+   Keep the theme roles explicit so Storybook can nest either appearance. */
+:root {
+  --trace-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --trace-button: 600 14px/20px var(--trace-body);
+  --trace-section: 650 16px/24px var(--trace-body);
+  --trace-title: 700 20px/28px var(--trace-display);
+  --trace-radius-field: 8px;
+  --trace-radius-cta: 8px;
+  --trace-radius-dialog: 16px;
+  --trace-icon-inline: 16px;
+  --trace-icon-heading: 24px;
+  --trace-icon-display: 32px;
+  --trace-cta: #f4b942;
+  --trace-cta-text: #242424;
+  --trace-cta-hover: #f7c355;
+}
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --trace-text: #202020;
+  --trace-attention: #994300;
+  --trace-attention-bg: #fff3e4;
+  --trace-error: #bc2013;
+  --trace-error-bg: #ffefeb;
+  --trace-secondary: #5c5c5c;
+  --trace-canvas: #f6f6f6;
+  --trace-surface: #fff;
+  --trace-surface-muted: #fafafa;
+  --trace-action: #292929;
+  --trace-on-action: #fff;
+  --trace-selection: #ededed;
+  --trace-selection-edge: #383838;
+  --trace-visit-selected: #e5ebe6;
+  --trace-visit-edge: #55685a;
+  --trace-evidence: #eaf2f8;
+  --trace-evidence-edge: #466983;
+  --trace-focus: #171717;
+  --trace-divider: #dedede;
+  --trace-control-edge: #808080;
+  --trace-action-edge: #cdcdcd;
+  --trace-hover: #e6e6e6;
+  --trace-quiet-hover: #ececec;
+  --trace-count: #e7e7e7;
+  --trace-provider: #565656;
+  --trace-scrim: #00000050;
+  --trace-shadow: #0000001a;
+  --trace-swatch-edge: #00000022;
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+  --trace-text: #ededed;
+  --trace-attention: #ffb363;
+  --trace-attention-bg: #3c2c1e;
+  --trace-error: #ff7666;
+  --trace-error-bg: #402521;
+  --trace-secondary: #b3b3b3;
+  --trace-canvas: #171717;
+  --trace-surface: #202020;
+  --trace-surface-muted: #1b1b1b;
+  --trace-action: #e5e5e5;
+  --trace-on-action: #1c1c1c;
+  --trace-selection: #323232;
+  --trace-selection-edge: #c5c5c5;
+  --trace-visit-selected: #2b3630;
+  --trace-visit-edge: #a6beae;
+  --trace-evidence: #263441;
+  --trace-evidence-edge: #9cbed7;
+  --trace-focus: #fff;
+  --trace-divider: #3c3c3c;
+  --trace-control-edge: #929292;
+  --trace-action-edge: #535353;
+  --trace-hover: #363636;
+  --trace-quiet-hover: #282828;
+  --trace-count: #353535;
+  --trace-provider: #c4c4c4;
+  --trace-scrim: #000000ab;
+  --trace-shadow: #00000066;
+  --trace-swatch-edge: #ffffff30;
+}
+:root,
+[data-theme] {
+  --trace-reviewed: var(--trace-text);
+  --trace-reviewed-bg: var(--trace-selection);
+  --trace-rail-divider: var(--trace-divider);
+  accent-color: var(--trace-action);
+}
+:root [data-severity="warning"] {
+  color: var(--trace-attention);
+}
+:root [data-severity="error"] {
+  color: var(--trace-error);
+}
+html,
+body {
+  background: var(--trace-surface);
+}
+input,
+textarea {
+  background-color: var(--trace-surface);
+  caret-color: var(--trace-action);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--trace-secondary);
+  opacity: 1;
+}
+::selection {
+  background: var(--trace-action);
+  color: var(--trace-on-action);
+}

@@ -1,0 +1,252 @@
+{
+  "version": 1,
+  "visits": [
+    {
+      "id": "alex",
+      "name": "Alex Morgan",
+      "age": 34,
+      "visitType": "ADHD follow-up",
+      "date": "2026-04-16",
+      "initial": "in_review",
+      "sources": [
+        {
+          "id": "alex-s1",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "01:56",
+          "speaker": "Provider",
+          "text": "What has changed about your workday?"
+        },
+        {
+          "id": "alex-s2",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "02:10",
+          "speaker": "Patient",
+          "text": "I can get through my morning meetings more easily now."
+        },
+        {
+          "id": "alex-s3",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "04:18",
+          "speaker": "Provider",
+          "text": "How have you been sleeping?"
+        },
+        {
+          "id": "alex-s4",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "04:32",
+          "speaker": "Patient",
+          "text": "I still wake up twice most nights. Falling asleep is easier, though."
+        },
+        {
+          "id": "alex-s5",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "06:04",
+          "speaker": "Provider",
+          "text": "Which days do you work from home?"
+        },
+        {
+          "id": "alex-s6",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "06:15",
+          "speaker": "Patient",
+          "text": "I work from home on Fridays."
+        },
+        {
+          "id": "alex-s7",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "10:55",
+          "speaker": "Patient",
+          "text": "When should we talk again?"
+        },
+        {
+          "id": "alex-s8",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "11:08",
+          "speaker": "Provider",
+          "text": "Let’s meet again in four weeks."
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "Patient reports improved focus during morning meetings.",
+            "section": "patient_report",
+            "sourceIds": [
+              "alex-s2"
+            ],
+            "flags": []
+          },
+          {
+            "text": "Patient sleeps through the night.",
+            "section": "patient_report",
+            "sourceIds": [
+              "alex-s4"
+            ],
+            "flags": [
+              "check_wording"
+            ]
+          },
+          {
+            "text": "Patient works from home five days a week.",
+            "section": "patient_report",
+            "sourceIds": [
+              "alex-s6"
+            ],
+            "flags": []
+          },
+          {
+            "text": "Patient has started weekly coaching.",
+            "section": "patient_report",
+            "sourceIds": [],
+            "flags": [
+              "missing_source"
+            ]
+          },
+          {
+            "text": "Follow-up in four weeks.",
+            "section": "follow_up",
+            "sourceIds": [
+              "alex-s8"
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "jamie",
+      "name": "Jamie Lee",
+      "age": 40,
+      "visitType": "Follow-up",
+      "date": "2026-04-16",
+      "initial": "ready",
+      "sources": [
+        {
+          "id": "jamie-s1",
+          "kind": "prior_note",
+          "date": "2026-03-19",
+          "time": null,
+          "speaker": "Clinician",
+          "text": "Patient works night shifts."
+        },
+        {
+          "id": "jamie-s2",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "02:55",
+          "speaker": "Provider",
+          "text": "Are you still working nights?"
+        },
+        {
+          "id": "jamie-s3",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "03:02",
+          "speaker": "Patient",
+          "text": "I switched to days last Monday."
+        },
+        {
+          "id": "jamie-s4",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "05:10",
+          "speaker": "Patient",
+          "text": "I take the train to work."
+        },
+        {
+          "id": "jamie-s5",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "08:18",
+          "speaker": "Provider",
+          "text": "Let’s meet again in three weeks."
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "Patient works night shifts.",
+            "section": "patient_report",
+            "sourceIds": [
+              "jamie-s1",
+              "jamie-s3"
+            ],
+            "flags": [
+              "conflicting_sources"
+            ]
+          },
+          {
+            "text": "Patient commutes by train.",
+            "section": "patient_report",
+            "sourceIds": [
+              "jamie-s4"
+            ],
+            "flags": []
+          },
+          {
+            "text": "Follow-up in three weeks.",
+            "section": "follow_up",
+            "sourceIds": [
+              "jamie-s5"
+            ],
+            "flags": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "taylor",
+      "name": "Taylor Reed",
+      "age": 29,
+      "visitType": "Follow-up",
+      "date": "2026-04-16",
+      "initial": "failed",
+      "sources": [
+        {
+          "id": "taylor-s1",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "01:12",
+          "speaker": "Patient",
+          "text": "I started a new job last week."
+        },
+        {
+          "id": "taylor-s2",
+          "kind": "transcript",
+          "date": "2026-04-16",
+          "time": "06:30",
+          "speaker": "Provider",
+          "text": "Let’s check in again in two weeks."
+        }
+      ],
+      "draft": {
+        "claims": [
+          {
+            "text": "Patient started a new job last week.",
+            "section": "patient_report",
+            "sourceIds": [
+              "taylor-s1"
+            ],
+            "flags": []
+          },
+          {
+            "text": "Follow-up in two weeks.",
+            "section": "follow_up",
+            "sourceIds": [
+              "taylor-s2"
+            ],
+            "flags": []
+          }
+        ]
+      }
+    }
+  ]
+}

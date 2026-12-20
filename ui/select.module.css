@@ -1,0 +1,92 @@
+.trigger,
+.list {
+  font: var(--trace-ui);
+  color: var(--trace-text);
+  background: var(--trace-surface);
+  border-radius: var(--trace-radius-field);
+  border: 1px solid var(--trace-control-edge);
+}
+.trigger,
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  text-align: start;
+}
+.trigger {
+  padding: 6px 11px;
+  min-width: 0;
+  max-width: 100%;
+}
+.value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.trigger > svg {
+  color: var(--trace-secondary);
+  flex: none;
+  transition: transform var(--trace-quick) var(--trace-ease-out);
+}
+.trigger[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+  color: var(--trace-action);
+}
+.trigger[data-compact] {
+  border-color: transparent;
+  font: var(--trace-meta);
+  min-width: 84px;
+  gap: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.trigger:enabled:hover,
+.trigger[aria-expanded="true"] {
+  border-color: var(--trace-action);
+  background: var(--trace-surface-muted);
+}
+.trigger:disabled {
+  color: var(--trace-secondary);
+  background: var(--trace-canvas);
+  border-color: var(--trace-action-edge);
+}
+.list {
+  margin: 0;
+  min-width: max(108px, var(--anchor-width));
+  width: max-content;
+  max-width: min(360px, calc(100vw - 16px));
+  max-height: min(260px, var(--available-height));
+  overflow: auto;
+  overscroll-behavior: contain;
+  box-shadow: 0 5px 16px var(--trace-shadow);
+  padding: 4px;
+  outline: none;
+}
+.item {
+  padding: 7px 8px;
+  border-radius: var(--trace-radius-field);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+.item[data-selected] {
+  font-weight: 650;
+}
+.item[data-highlighted] {
+  background: var(--trace-selection);
+}
+.list[data-modality="keyboard"] .item[data-highlighted] {
+  outline: 2px solid var(--trace-focus);
+  outline-offset: -2px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  color: var(--trace-action);
+}
+@media (forced-colors: active) {
+  .item[data-highlighted] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

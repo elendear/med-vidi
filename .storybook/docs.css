@@ -1,0 +1,6 @@
+@media (max-width: 620px) {
+  #storybook-docs .sbdocs-wrapper {
+    padding: 28px 16px;
+  }
+}
+#storybook-docs .sbdocs-wrapper, #storybook-docs .sbdocs-content, body.sb-show-main {background:var(--trace-surface);color:var(--trace-text)}

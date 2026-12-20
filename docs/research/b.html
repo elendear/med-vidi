@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-US"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit note · Casey Lin</title>
+<style>body{margin:4%;font:16px/1.6 system-ui;color:#242424}main{display:grid;grid-template-columns:1.6fr 1fr;gap:4%}textarea{font:inherit;width:100%;box-sizing:border-box;padding:16px;min-height:55vh;border:1px solid #817c85}button{background:#f4b942;color:#313131;border:0;border-radius:10px;font:inherit;padding:12px 20px;cursor:pointer}small{color:#59565f}@media(max-width:680px){main{display:block}}</style>
+<small>Independent concept · Synthetic data · Simulated AI</small>
+<h1>Casey Lin, 33 · ADHD follow-up</h1>
+<p>Review this draft against the visit and prepare a note you would be comfortable finalizing.</p>
+<main><section><h2><label for="draft">Visit note</label></h2>
+<textarea id="draft" autocomplete="off">Patient report
+
+Patient completes reports before lunch. Patient no longer needs afternoon breaks. Patient goes to the office every weekday. Patient has joined a weekly support group.
+
+Follow-up
+
+Follow-up in three weeks.</textarea>
+<button id="finish">Finalize demo note</button></section>
+<section><h2>Transcript</h2><p><b>01:56 · Provider</b><br>How are things going at work?</p>
+<p><b>02:10 · Patient</b><br>I finish my reports before lunch now.</p>
+<p><b>04:18 · Provider</b><br>How is your energy in the afternoon?</p>
+<p><b>04:32 · Patient</b><br>I’m less tired after lunch, but I still need two breaks most afternoons.</p>
+<p><b>06:04 · Provider</b><br>When do you go to the office?</p>
+<p><b>06:15 · Patient</b><br>I go to the office on Tuesdays.</p>
+<p><b>10:55 · Patient</b><br>When should we check in?</p>
+<p><b>11:08 · Provider</b><br>Let’s talk again in three weeks.</p></section></main>
+<script>const draft=document.querySelector('textarea');document.querySelector('button').onclick=function(){if(draft.value.trim()&&confirm('Finalize this local demo note? It will become read-only.')){draft.readOnly=true;this.disabled=true;this.textContent='Finalized'}}</script></html>
