@@ -178,3 +178,12 @@ Ran a local production build with the same hosted flag and static assets as Verc
 In Chromium, the hosted build opened in Demo AI. Whisper transcribed the synthetic English clip. Qwen3 loaded from the pinned Hugging Face ranges and answered a typed question. The initial Cache Storage implementation missed blocks after reload. Switched to the origin-private file system and repeated the test with the same verified GGUF served from disk. All 34 blocks persisted. After reload, Demo AI was selected and Qwen3 started again with further weight requests blocked.
 
 The [hosted tests](../tests/hosted-models.spec.ts) also cover a 360 px viewport, keyboard cancellation, focus return, malformed downloads and recovery with a preset response. The [unit tests](../domain/model.test.ts) exercise partial downloads, cancellation, corrupt cached blocks and unavailable storage. These checks cover model operation and data flow. They do not establish clinical accuracy.
+
+### Public demo on Vercel
+
+Tested [med-vidi.vercel.app](https://med-vidi.vercel.app/) at commit `e1b935f` in a fresh Chromium 161.0.8219.4 context. The production page returned HTTP 200 and started in Demo AI with zero model requests. Both models used the public assets. No local fixtures or microphone input were used.
+
+- Whisper Tiny produced editable, timestamped English and Russian transcripts from the synthetic samples. The English sleep excerpt matched the source. Russian recognition included errors such as “стола” for “стало” and “по пятницу” for “по пятницам”.
+- Qwen3 fetched 34 ranges from Hugging Face and saved 1,107,409,472 bytes. The first startup took about 93 seconds on this connection. The English answer identified the unsupported claim about uninterrupted sleep.
+- After reload, Demo AI was selected again. With weight downloads blocked, Qwen3 restarted in about four seconds and answered a Russian question without attempting another download. It changed “почти каждую ночь” to “каждую ночь”. The source check preserved the qualifier.
+- Observed only GET requests to the demo origin, Hugging Face and its file CDN. No page errors occurred. The checks cover this desktop browser and these two samples.
