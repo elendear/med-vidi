@@ -5,7 +5,12 @@
 </p>
 
 <p align="center">
-  <a href="docs/demo.md">90-second walkthrough</a> ·
+  <strong><a href="https://med-vidi.vercel.app/">Live demo</a></strong> ·
+  <a href="https://med-vidi.vercel.app/case-study">Interactive case study</a> ·
+  <a href="docs/demo.md">90-second walkthrough</a>
+</p>
+
+<p align="center">
   <a href="#tech-stack">Tech stack</a> ·
   <a href="#run-locally">Run locally</a> ·
   <a href="#design-system">Design system</a> ·
@@ -90,7 +95,7 @@ The [interactive case study](http://127.0.0.1:3000/case-study) runs alongside th
 
 ### Optional local models
 
-**Demo AI** uses preset questions and revisions. To use your own prompts or transcribe a fictional conversation, run either installer from the project root and refresh the app.
+The [live demo](https://med-vidi.vercel.app/) uses **Demo AI** with preset questions and revisions. To use your own prompts or transcribe a fictional conversation, run the app locally, choose an installer below and refresh the app.
 
 | Command | What it installs | What you can try |
 | --- | --- | --- |
