@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "installCommand": "cd .. && pnpm install --frozen-lockfile",
+  "buildCommand": "cd .. && pnpm build-storybook --output-dir .storybook/site",
+  "outputDirectory": "site"
+}

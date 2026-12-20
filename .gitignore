@@ -1,6 +1,7 @@
 node_modules/
 .next/
 storybook-static/
+/.storybook/site/
 *.tsbuildinfo
 test-results/
 playwright-report/
