@@ -31,7 +31,7 @@ The narrative explains why reviewing statements adds effort and how continuous p
 
 The polish and operate passes added a visual index of three excerpts, a diagram of the two editor layouts, and an interactive example for each review task. The case waveform comes from bundled synthetic audio. Playback starts on request and never accesses the microphone. The examples switch between scripted states without accessing the demo's review state. A pair of workweeks makes the discrepancy at 06:15 visible without relying on color. The four planned task orders use the two visits described in the pilot protocol.
 
-The development page links to the local Storybook on port 6006. Production includes the local command because there is no public deployment.
+The [public Storybook](https://med-vidi-storybook.vercel.app/) runs as a separate static Vercel project. Its root directory is `.storybook`. The [catalog configuration](../.storybook/vercel.json) builds from the shared repository and publishes only `.storybook/site`. The [Next.js project](../vercel.json) keeps the workspace, interactive case study and model setup on the main domain. For local development, Storybook uses port 6006.
 
 ## Local speech review
 

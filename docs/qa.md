@@ -187,3 +187,7 @@ Tested [med-vidi.vercel.app](https://med-vidi.vercel.app/) at commit `e1b935f` i
 - Qwen3 fetched 34 ranges from Hugging Face and saved 1,107,409,472 bytes. The first startup took about 93 seconds on this connection. The English answer identified the unsupported claim about uninterrupted sleep.
 - After reload, Demo AI was selected again. With weight downloads blocked, Qwen3 restarted in about four seconds and answered a Russian question without attempting another download. It changed “почти каждую ночь” to “каждую ночь”. The source check preserved the qualifier.
 - Observed only GET requests to the demo origin, Hugging Face and its file CDN. No page errors occurred. The checks cover this desktop browser and these two samples.
+
+### Public Storybook
+
+The static build passed all 27 documentation pages and 22 stories, including dark documentation. Checked the ten distinct Storybook destinations in the README and walkthrough against the generated index. In a fresh Chromium session, the [overview](https://med-vidi-storybook.vercel.app/?path=/docs/foundations-overview--docs), [ReviewItem guide](https://med-vidi-storybook.vercel.app/?path=/docs/components-reviewitem--docs) and [transcript story](https://med-vidi-storybook.vercel.app/?path=/story/review-reviewitem--transcript) opened without sign-in. Vercel published the catalog from `.storybook/site` under the separate `med-vidi-storybook` project.

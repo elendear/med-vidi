@@ -7,6 +7,7 @@
 <p align="center">
   <strong><a href="https://med-vidi.vercel.app/">Live demo</a></strong> ·
   <a href="https://med-vidi.vercel.app/case-study">Interactive case study</a> ·
+  <a href="https://med-vidi-storybook.vercel.app/?path=/docs/foundations-overview--docs">Storybook</a> ·
   <a href="docs/demo.md">90-second walkthrough</a>
 </p>
 
@@ -162,7 +163,7 @@ See the [five assisted workflows](docs/demo.md#five-assisted-workflows) for exam
 - **Local AI.** The [assistant](features/review/collaboration.ts) and [local model adapter](features/review/local.ts) run in the browser. You can stop a request or switch to **Demo AI**. A failed operation leaves the note intact.
 - **Storage.** Keep the same host and port to revisit sample edits. Trace uses `trace:v1:review`, `trace:v1:language` and `trace:v1:theme`. If storage fails, the session continues in memory. Edit in one tab because simultaneous edits can conflict.
 - **Recordings.** Your audio, transcript, annotations and recording draft stay in tab memory, even after finalization. Reloading, closing the tab or resetting the demo clears them.
-- **Appearance.** Trace follows your device theme until you choose one. The workspace shares that choice across tabs on the same origin. Storybook on port 6006 has its own preference.
+- **Appearance.** Trace follows your device theme until you choose one. The workspace shares that choice across tabs on the same origin. Storybook has its own theme preference.
 
 </details>
 
@@ -186,13 +187,17 @@ Press <kbd>Alt</kbd> + <kbd>/</kbd> to open help for the current review step. On
 
 Shortcuts use the same physical keys in both languages. Text inputs, lists, tabs and dialogs keep their own keyboard controls. You must explicitly accept, exclude or finalize.
 
-[Keyboard walkthrough](http://127.0.0.1:6006/?path=/story/review-reviewitem--contextual-help) · [ReviewHelp reference](http://127.0.0.1:6006/?path=/docs/components-reviewhelp--docs)
+[Keyboard walkthrough](https://med-vidi-storybook.vercel.app/?path=/story/review-reviewitem--contextual-help) · [ReviewHelp reference](https://med-vidi-storybook.vercel.app/?path=/docs/components-reviewhelp--docs)
 
 </details>
 
 ## Design system
 
-Run `pnpm storybook` in a second terminal and open [Foundations](http://127.0.0.1:6006/?path=/docs/foundations-overview--docs). The [component catalog](http://127.0.0.1:6006/?path=/docs/review-reviewitem--docs) includes 19 guides and 63 interactive examples. Each example has its own state.
+[Open Storybook](https://med-vidi-storybook.vercel.app/?path=/docs/foundations-overview--docs) to explore the design system. Start with **Foundations** for typography, colors and motion. The [component catalog](https://med-vidi-storybook.vercel.app/?path=/docs/review-reviewitem--docs) includes 19 guides and 63 interactive examples.
+
+Try [ReviewItem](https://med-vidi-storybook.vercel.app/?path=/docs/components-reviewitem--docs) to compare a missing source with an unflagged error. Each example has its own state. Changes here leave your [live demo](https://med-vidi.vercel.app/) untouched.
+
+For local development, run `pnpm storybook` and open [Storybook on port 6006](http://127.0.0.1:6006/).
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="public/foundations-dark.png">
@@ -202,10 +207,9 @@ Run `pnpm storybook` in a second terminal and open [Foundations](http://127.0.0.
 <details>
 <summary>Explore components and review scenarios</summary>
 
-- Inspect [color contrast](http://127.0.0.1:6006/?path=/docs/foundations-color--docs) in both themes and compare [interaction states](http://127.0.0.1:6006/?path=/docs/foundations-interaction-states--docs).
-- Open [ReviewItem](http://127.0.0.1:6006/?path=/docs/components-reviewitem--docs) and compare **Unflagged** with **Missing source**. Opening evidence leaves the review decision pending.
-- Try [Recording](http://127.0.0.1:6006/?path=/docs/components-recording--docs) and [SourceLink](http://127.0.0.1:6006/?path=/docs/components-sourcelink--docs) to see how timestamps control playback.
-- Run the [full review story](http://127.0.0.1:6006/?path=/story/review-reviewitem--transcript) or inspect the [MDX and React examples](features/system). Storybook uses in-memory examples and Demo AI, so it runs independently of the app server.
+- Inspect [color contrast](https://med-vidi-storybook.vercel.app/?path=/docs/foundations-color--docs) in both themes and compare [interaction states](https://med-vidi-storybook.vercel.app/?path=/docs/foundations-interaction-states--docs).
+- Try [Recording](https://med-vidi-storybook.vercel.app/?path=/docs/components-recording--docs) and [SourceLink](https://med-vidi-storybook.vercel.app/?path=/docs/components-sourcelink--docs) to see how timestamps control playback.
+- Run the [full review story](https://med-vidi-storybook.vercel.app/?path=/story/review-reviewitem--transcript) or inspect the [MDX and React examples](features/system). Storybook uses in-memory examples and Demo AI, so it runs independently of the app server.
 
 </details>
 

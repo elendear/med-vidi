@@ -1,6 +1,6 @@
 # A 90-second walkthrough
 
-Start Next.js and Storybook. Open the [review](http://127.0.0.1:3000/) and [ReviewItem](http://127.0.0.1:6006/?path=/story/review-reviewitem--transcript) in separate tabs. Confirm Reset demo in the review. The case study contains spoilers.
+Open the [live demo](https://med-vidi.vercel.app/) and the [ReviewItem story](https://med-vidi-storybook.vercel.app/?path=/story/review-reviewitem--transcript) in separate tabs. Start with Alex Morgan in the demo. If you have tried it before, **Reset demo** clears your previous demo edits. The case study contains spoilers.
 
 | Time | Show | Explain |
 |---|---|---|
